@@ -48,45 +48,46 @@ W.I.P.
 
 ## Quick Start
 ```
-git clone 
+
 ```
 
 ## Repository Layout
 ```
 .
 ├── final data
-│   ├── level1_error_rate_results.csv
-│   ├── level1_hard_decoded_results.csv
-│   └── softmsg_level1_decoded_results.csv
+│   ├── level1_error_rate_results.csv       BP benchmarks (1)     
+│   ├── level1_hard_decoded_results.csv     LUT benchmarks (1)
+│   └── softmsg_level1_decoded_results.csv  BP benchmarks (2)
 ├── hard_decoder
-│   ├── concatenated_hard_decoder.py
-│   ├── hard_decision_decoder_l2.py
-│   ├── hard_decision_decoder_l3.py
-│   ├── hard_decision_decoder.py
-│   ├── just_say_hi.py
-│   ├── level2_hard_decoded_results.csv
-│   └── level3_hard_decoded_results.csv
+│   ├── concatenated_hard_decoder.py        concatenated LUT decoder
+│   ├── hard_decision_decoder_l2.py         run of concatenated LUT decoder at level 2
+│   ├── hard_decision_decoder_l3.py         run of concatenated LUT decoder at level 3
+│   ├── hard_decision_decoder.py            LUT decoder
+│   ├── level2_hard_decoded_results.csv     LUT benchmarks (2)
+│   └── level3_hard_decoded_results.csv     LUT benchmarks (3)
 ├── README.md
 ├── soft-decoder
-│   ├── message_passing_decoder.py
-│   ├── run_experiment.py
-│   ├── soft_decoder.py
-│   ├── test_level1_decoded_rates.py
+│   ├── message_passing_decoder.py          flat-BP decoder
+│   ├── run_experiment.py                   run of the BP decoder
+│   ├── soft_decoder.py                     
+│   ├── test_level1_decoded_rates.py        
 │   └── test_level1.py
 ├── steane_code
-│   ├── benchmarks_l1.py
-│   ├── benchmarks_l2.py
-│   ├── benchmarks_l3.py
-│   ├── level1_steane.py
-│   ├── noise.py
-│   ├── recursive_model.py
+│   ├── benchmarks_l1.py                    check of Steane Code at level 1
+│   ├── benchmarks_l2.py                    check of Steane Code at level 2
+│   ├── benchmarks_l3.py                    check of Steane Code at level 3
+│   ├── level1_steane.py                    [[7, 1, 3]] Steane Code
+│   ├── noise.py                            circuit-level noise implementation
+│   ├── recursive_model.py                  concatenation of Steane Code
 │   ├── soft_noise_helpers.py
 │   ├── test_error_rates_soft.py
 │   └── test_level1.py
-├── test_soft_decoder_utils.py
+├── test_soft_decoder_utils.py          
 └── test_steane_syndrome_detector.py
 ```
-Environment: 
+Environment: Python 3.13.9, Stim 1.16.0
 
 ## References
 1. Poulin, D. (2006). Optimal and efficient decoding of concatenated quantum block codes (quant-ph/0606126v2). arXiv. https://doi.org/10.1103/PhysRevA.74.052333
+2. [Stim](https://github.com/quantumlib/stim) documentation.
+3. 

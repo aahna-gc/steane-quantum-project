@@ -1,7 +1,7 @@
-# Quantifying the Computational Tradeoff Between Belief-Propagation and Look-up Table (LUT) Syndrome Decoding in the Concatenated 7-Qubit Steane Code.
+# Quantifying the Computational Tradeoff Between Belief-Propagation and Look-up Table (LUT) Syndrome Decoding in the Concatenated 7-Qubit Steane Code
 We benchmark the logical error rate, decoder runtime, and scalability of the soft-decision Belief-Propagation (BP) (Phys. Rev. A, 2006; [arXiv:1009.0416](https://arxiv.org/abs/quant-ph/0606126)) and hard-decision Look-Up Table (LUT) Syndrome decoders in the [[7, 1, 3]] Steane Code up to a concatenation depth of 3 using Stim.
 
-**Status**: Results are currently inaccurate, with writing in progress for sections independent of results.
+> Status: Results are currently inaccurate, with writing in progress for sections independent of results.
 
 ## Motivations
 Decoders identify where errors may have occurred in a quantum system based on syndrome measurements, making them crucial in the process of quantum error correction (QEC). Each decoder has different structures that ultimately affect performance once integrated into physical hardware. For a given QEC code, certain decoders may be favorable over others because of these tradeoffs and the code's unique specialization, making benchmarking valuable in choosing the most effective decoder. 
@@ -18,14 +18,18 @@ For higher fault-tolerance, concatenation was constructed recursively using hier
 2.  **Logical Gate Expansion and Concatenation** - Creates transversal logical operations according to previous logical blocks, followed by a syndrome round after each gate.
 3.  **Syndrome Extraction and Measurement** - Records stabilizer, flag, and logical measurements for decoders to identify and correct errors after the circuit is run.
 
-More details and actual code can be found in [steane_code/level1_steane.py](steane_code/level1_steane.py) and [steane_code/recursive_model.py](steane_code/recursive_model.py).
+> More details and actual code can be found in [steane_code/level1_steane.py](steane_code/level1_steane.py) and [steane_code/recursive_model.py](steane_code/recursive_model.py).
+
+---
 
 ### Noise
 We injected circuit-level noise into our Steane circuit. With circuit-level noise, we were able to simulate idle, single-qubit gate, two-qubit gate, measurement, and reset errors, which are more realistic and comparable to real-life when compared to a phenomenological noise model.
 
-Noise was injected after an idealized circuit was already constructed. This allowed for isolation of potential errors in the idealized code and thus made debugging easier.
+* Noise was injected after an idealized circuit was already constructed. This allowed for isolation of potential errors in the idealized code and thus made debugging easier.
 
-More details and actual code can be found in [steane_code/noise.py](steane_code/noise.py).
+> More details and actual code can be found in [steane_code/noise.py](steane_code/noise.py).
+
+---
 
 ### Look-Up Table (LUT) Syndrome Decoding
 We constructed a LUT based on the Hamming(7,4) Code using two independent stages to correct for both bit-flip and phase-flip errors. 
@@ -34,19 +38,32 @@ We constructed a LUT based on the Hamming(7,4) Code using two independent stages
 
 Concatenation uses the same syndrome table, but applies the process recursively. Each group of 7 measured bits is corrected with the Hamming table and is reduced to one hard logical bit, level by level, with the top level subsequently being decoded exactly like level 1.
 
-More details and actual code can be found in [hard_decoder/hard_decision_decoder.py](hard_decoder/hard_decision_decoder.py) and [hard_decoder/concatenated_hard_decoder.py](hard_decoder/concatenated_hard_decoder.py).
+> More details and actual code can be found in [hard_decoder/hard_decision_decoder.py](hard_decoder/hard_decision_decoder.py) and [hard_decoder/concatenated_hard_decoder.py](hard_decoder/concatenated_hard_decoder.py).
+
+---
 
 ### Belief-Propagation (BP) Decoding
 We implemented flat-BP, which converts the conventional Tanner graph into matrices and Bayes' Theorem into log space to use addition instead of multiplication. Thus, we retain uncertainty regarding possible errors instead of reducing each decoding decision to a single most likely error.
 
-Further concatenation used the same flat-BP decoder, which meant that our BP-decoder did not have to be altered as concatenation depth increased.
+* Further concatenation used the same flat-BP decoder, which meant that our BP-decoder did not have to be altered as concatenation depth increased.
 
-More details and actual code can be found in [soft-decoder/message_passing_decoder.py](soft-decoder/message_passing_decoder.py).
+> More details and actual code can be found in [soft-decoder/message_passing_decoder.py](soft-decoder/message_passing_decoder.py).
 
 ## Results
 W.I.P.
 
 ## Quick Start
+**Initial Setup:**
+```
+git clone https://github.com/aahna-gc/steane-quantum-project.git
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+**LUT Syndrome Decoder:**
+```
+
+```
+**BP Decoder:**
 ```
 
 ```
